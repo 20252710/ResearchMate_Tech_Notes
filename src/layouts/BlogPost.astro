@@ -8,7 +8,7 @@ import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags = [] } = Astro.props;
 ---
 
 <html lang="en">
@@ -52,6 +52,13 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			.last-updated-on {
 				font-style: italic;
 			}
+			.tags {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.5em 1em;
+				line-height: 1.5;
+			}
 		</style>
 	</head>
 
@@ -73,6 +80,11 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 							)}
 						</div>
 						<h1>{title}</h1>
+						{tags.length > 0 && (
+							<nav class="tags" aria-label="게시글 태그">
+								{tags.map((tag) => <a rel="tag" href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>)}
+							</nav>
+						)}
 						<hr />
 					</div>
 					<slot />
